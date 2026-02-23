@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الخليجية لصناعة البلاستيك - GPI</title>
+    
+    <style>
+        /* CSS Variables - Corporate Color Palette */
+        :root {
+            --primary-color: #0d2c54;
+            --secondary-color: #1a4a7a;
+            --accent-color: #c41e3a;
+            --light-bg: #f5f7fa;
+            --dark-text: #1e2a3a;
+            --gray-text: #5a6a7a;
+            --white: #ffffff;
+            --border-color: #dde2e8;
+            --shadow: 0 4px 15px rgba(13, 44, 84, 0.12);
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--dark-text);
+            background-color: var(--white);
+        }
+
+        body.ltr {
+            direction: ltr;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo img {
+            height: 55px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        nav ul li a {
+            font-weight: 500;
+            color: var(--dark-text);
+            transition: var(--transition);
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: var(--transition);
+        }
+
+        body.ltr nav ul li a::after {
+            right: auto;
+            left: 0;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .lang-switch {
+            padding: 8px 18px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .lang-switch:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            padding: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        /* Hero Section */
+        #home {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(13, 44, 84, 0.92) 0%, rgba(26, 74, 122, 0.88) 100%),
+                        url('hero-bg.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            color: var(--white);
+            max-width: 800px;
+            padding: 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.3;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-content p {
+            font-size: 1.4rem;
+            margin-bottom: 35px;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 16px 45px;
+            background-color: var(--accent-color);
+            color: var(--white);
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            transition: var(--transition);
+            border: 2px solid var(--accent-color);
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 90px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 55px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background-color: var(--accent-color);
+            margin: 18px auto 0;
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        #about {
+            background-color: var(--light-bg);
+        }
+
+        #about .about-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h2 {
+            font-size: 1.9rem;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+        }
+
+        .about-text p {
+            color: var(--gray-text);
+            margin-bottom: 18px;
+            line-height: 1.9;
+            font-size: 1.05rem;
+        }
+
+        .about-icon {
+            flex: 0 0 220px;
+            text-align: center;
+        }
+
+        .about-icon img {
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+            margin: 0 auto;
+        }
+
+        /* Products Section */
+        #products {
+            background-color: var(--white);
+        }
+
+        .product-category {
+            margin-bottom: 70px;
+        }
+
+        .product-category:last-child {
+            margin-bottom: 0;
+        }
+
+        .category-header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .category-header h3 {
+            font-size: 1.7rem;
+            color: var(--secondary-color);
+            margin-bottom: 12px;
+        }
+
+        .category-header p {
+            color: var(--gray-text);
+            font-size: 1.05rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(13, 44, 84, 0.18);
+        }
+
+        .product-image-wrapper {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background-color: #e8ecf1;
+            transition: var(--transition);
+        }
+
+        .product-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(13, 44, 84, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .product-image-wrapper:hover .product-overlay {
+            opacity: 1;
+        }
+
+        .overlay-btn {
+            padding: 12px 28px;
+            background-color: var(--white);
+            color: var(--primary-color);
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+
+        .product-image-wrapper:hover .overlay-btn {
+            transform: translateY(0);
+        }
+
+        .product-card .caption {
+            padding: 18px;
+            text-align: center;
+            color: var(--dark-text);
+            font-weight: 600;
+            font-size: 1rem;
+            background-color: var(--white);
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Contact Section */
+        #contact {
+            background-color: var(--light-bg);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            padding: 25px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.6rem;
+            color: var(--primary-color);
+            margin-bottom: 28px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 22px;
+            color: var(--gray-text);
+            font-size: 1.05rem;
+        }
+
+        .contact-item .label {
+            font-weight: 700;
+            color: var(--dark-text);
+            margin-left: 12px;
+            min-width: 80px;
+        }
+
+        body.ltr .contact-item .label {
+            margin-left: 0;
+            margin-right: 12px;
+        }
+
+        .contact-form {
+            background-color: var(--white);
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark-text);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: var(--light-bg);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background-color: var(--white);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 130px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 35px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .copyright {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 18px;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-3px);
+        }
+
+        .social-icons img {
+            width: 30px;
+            height: 30px;
+            opacity: 0.9;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(13, 44, 84, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 14px;
+            max-width: 450px;
+            width: 100%;
+            overflow: hidden;
+            transform: scale(0.9) translateY(20px);
+            transition: var(--transition);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-header {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.8rem;
+            cursor: pointer;
+            line-height: 1;
+            padding: 0;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            opacity: 0.7;
+        }
+
+        .modal-body {
+            padding: 28px;
+        }
+
+        .modal-product-info {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .modal-product-info img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            background-color: var(--light-bg);
+        }
+
+        .modal-product-info h4 {
+            color: var(--primary-color);
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        .modal-form-group {
+            margin-bottom: 22px;
+        }
+
+        .modal-form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark-text);
+        }
+
+        .modal-form-group input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .modal-form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .modal-submit-btn {
+            width: 100%;
+            padding: 16px;
+            background-color: var(--accent-color);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .modal-submit-btn:hover {
+            background-color: #a31830;
+        }
+
+        .modal-success {
+            text-align: center;
+            padding: 20px 0;
+            display: none;
+        }
+
+        .modal-success.active {
+            display: block;
+        }
+
+        .modal-form-content {
+            display: block;
+        }
+
+        .modal-form-content.hidden {
+            display: none;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #28a745;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .success-icon svg {
+            width: 40px;
+            height: 40px;
+            fill: white;
+        }
+
+        .modal-success h4 {
+            color: #28a745;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .modal-success p {
+            color: var(--gray-text);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .modal-back-btn {
+            margin-top: 25px;
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .modal-back-btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* Mobile Styles */
+        @media (max-width: 768px) {
+            .header-content {
+                padding: 10px 15px;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            nav {
+                position: absolute;
+                top: 100%;
+                right: 0;
+                left: 0;
+                background-color: var(--white);
+                box-shadow: var(--shadow);
+                padding: 20px;
+                display: none;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 18px;
+                text-align: center;
+            }
+
+            .nav-wrapper {
+                position: relative;
+            }
+
+            .lang-switch {
+                position: absolute;
+                top: 100%;
+                left: 50%;
+                transform: translateX(-50%);
+                margin-top: 10px;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 1.9rem;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .about-icon {
+                flex: 0 0 auto;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 1.9rem;
+            }
+
+            .cta-button {
+                padding: 14px 35px;
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 65px 0;
+            }
+
+            .logo-text {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <img src="logo.png" alt="El Khaligia Plastic Industry Logo">
+                <span class="logo-text" data-ar="الخليجية لصناعة البلاستيك" data-en="El Khaligia Plastic Industry">الخليجية لصناعة البلاستيك</span>
+            </div>
+            <div class="nav-wrapper">
+                <div class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+                        <li><a href="#about" data-ar="عن الشركة" data-en="About">عن الشركة</a></li>
+                        <li><a href="#products" data-ar="منتجاتنا" data-en="Products">منتجاتنا</a></li>
+                        <li><a href="#contact" data-ar="اتصل بنا" data-en="Contact">اتصل بنا</a></li>
+                    </ul>
+                </nav>
+                <button class="lang-switch" id="langSwitch" onclick="switchLanguage()">English</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home">
+        <div class="hero-content">
+            <h1 data-ar="الخليجية لصناعة البلاستيك" data-en="El Khaligia Plastic Industry">الخليجية لصناعة البلاستيك</h1>
+            <p data-ar="حلول بلاستيكية مبتكرة بجودة عالمية" data-en="Innovative Plastic Solutions with Global Quality">حلول بلاستيكية مبتكرة بجودة عالمية</p>
+            <a href="#products" class="cta-button" data-ar="اكتشف منتجاتنا" data-en="Discover Our Products">اكتشف منتجاتنا</a>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title" data-ar="عن الخليجية لصناعة البلاستيك" data-en="About El Khaligia Plastic Industry">عن الخليجية لصناعة البلاستيك</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p data-ar="تعد شركة الخليجية لصناعة البلاستيك من الشركات الرائدة في مجال صناعة البلاستيك على المستوى المحلي والإقليمي. تأسست الشركة برؤية واضحة لتقديم منتجات بلاستيكية عالية الجودة تلبي احتياجات السوق المحلي والدولي." data-en="El Khaligia Plastic Industry is one of the leading companies in the plastic industry at the local and regional levels. The company was established with a clear vision to provide high-quality plastic products that meet the needs of local and international markets.">تعد شركة الخليجية لصناعة البلاستيك من الشركات الرائدة في مجال صناعة البلاستيك على المستوى المحلي والإقليمي. تأسست الشركة برؤية واضحة لتقديم منتجات بلاستيكية عالية الجودة تلبي احتياجات السوق المحلي والدولي.</p>
+                    <p data-ar="تسعى الشركة دائماً لتحقيق أعلى معايير الجودة والسلامة في جميع منتجاتها، مع الالتزام بالابتكار والتطوير المستمر. نفخر بفريق عمل متخصص يضمن تقديم أفضل الحلول البلاستيكية لعملائنا الكرام." data-en="The company always strives to achieve the highest quality and safety standards in all its products, with commitment to continuous innovation and development. We take pride in a specialized team that ensures providing the best plastic solutions for our valued customers.">تسعى الشركة دائماً لتحقيق أعلى معايير الجودة والسلامة في جميع منتجاتها، مع الالتزام بالابتكار والتطوير المستمر. نفخر بفريق عمل متخصص يضمن تقديم أفضل الحلول البلاستيكية لعملائنا الكرام.</p>
+                </div>
+                <div class="about-icon">
+                    <img src="about-icon.png" alt="About Icon">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products">
+        <div class="container">
+            <h2 class="section-title" data-ar="منتجاتنا" data-en="Our Products">منتجاتنا</h2>
+            
+            <!-- Category 1: Preform -->
+            <div class="product-category">
+                <div class="category-header">
+                    <h3 data-ar="بري فورم - Preform" data-en="Preform">بري فورم - Preform</h3>
+                    <p data-ar="عبوات بلاستيكية عالية الجودة متعددة الاستخدامات" data-en="High-quality plastic containers for multiple uses">عبوات بلاستيكية عالية الجودة متعددة الاستخدامات</p>
+                </div>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <div class="product-image-wrapper" onclick="openModal('بري فورم للمياه', 'Preform for Water', 'preform1.jpg')">
+                            <img src="preform1.jpg" alt="Preform 1">
+                            <div class="product-overlay">
+                                <span class="overlay-btn" data-ar="اطلب الآن" data-en="Order Now">اطلب الآن</span>
+                            </div>
+                        </div>
+                        <div class="caption" data-ar="بري فورم للمياه المعدنية" data-en="Mineral Water Preform">بري فورم للمياه المعدنية</div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image-wrapper" onclick="openModal('بري فورم للصودا', 'Soda Preform', 'preform2.jpg')">
+                            <img src="preform2.jpg" alt="Preform 2">
+                            <div class="product-overlay">
+                                <span class="overlay-btn" data-ar="اطلب الآن" data-en="Order Now">اطلب الآن</span>
+                            </div>
+                        </div>
+                        <div class="caption" data-ar="بري فورم للمشويات الغاز" data-en="Gas Cylinder Preform">بري فورم للمشويات الغاز</div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image-wrapper" onclick="openModal('بري فورم للعصائر', 'Juice Preform', 'preform3.jpg')">
+                            <img src="preform3.jpg" alt="Preform 3">
+                            <div class="product-overlay">
+                                <span class="overlay-btn" data-ar="اطلب الآن" data-en="Order Now">اطلب الآن</span>
+                            </div>
+                        </div>
+                        <div class="caption" data-ar="بري فورم للعصائر الطبيعية" data-en="Natural Juice Preform">بري فورم للعصائر الطبيعية</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category 2: Plastic Containers -->
+            <div class="product-category">
+                <div class="category-header">
+                    <h3 data-ar="عبوات بلاستيكية - Plastic Containers" data-en="Plastic Containers">عبوات بلاستيكية - Plastic Containers</h3>
+                    <p data-ar="حاويات بلاستيكية آمنة وموثوقة للتغليف" data-en="Safe and reliable plastic containers for packaging">حاويات بلاستيكية آمنة وموثوقة للتغليف</p>
+                </div>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <div class="product-image-wrapper" onclick="openModal('عبوة مياه 500 مل', '500ml Water Bottle', 'container1.jpg')">
+                            <img src="container1.jpg" alt="Container 1">
+                            <div class="product-overlay">
+                                <span class="overlay-btn" data-ar="اطلب الآن" data-en="Order Now">اطلب الآن</span>
+                            </div>
+                        </div>
+                        <div class="caption" data-ar="عبوة مياه 500 مل" data-en="500ml Water Bottle">عبوة مياه 500 مل</div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image-wrapper" onclick="openModal('عبوة مياه 1 لتر', '1L Water Bottle', 'container2.jpg')">
+                            <img src="container2.jpg" alt="Container 2">
+                            <div class="product-overlay">
+                                <span class="overlay-btn" data-ar="اطلب الآن" data-en="Order Now">اطلب الآن</span>
+                            </div>
+                        </div>
+                        <div class="caption" data-ar="عبوة مياه 1 لتر" data-en="1L Water Bottle">عبوة مياه 1 لتر</div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image-wrapper" onclick="openModal('عبوة مياه 5 لتر', '5L Water Bottle', 'container3.jpg')">
+                            <img src="container3.jpg" alt="Container 3">
+                            <div class="product-overlay">
+                                <span class="overlay-btn" data-ar="اطلب الآن" data-en="Order Now">اطلب الآن</span>
+                            </div>
+                        </div>
+                        <div class="caption" data-ar="عبوة مياه 5 لتر" data-en="5L Water Bottle">عبوة مياه 5 لتر</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title" data-ar="اتصل بنا" data-en="Contact Us">اتصل بنا</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3 data-ar="معلومات التواصل" data-en="Contact Information">معلومات التواصل</h3>
+                    <div class="contact-item">
+                        <span class="label" data-ar="العنوان:" data-en="Address:">العنوان:</span>
+                        <span data-ar="المنطقة الصناعيةالثالثه، مدينة العاشر من رمضان، مصر" data-en="Industrial Zone, El Sadat City, Egypt">المنطقة الصناعية، مدينة السادات، مصر</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="label" data-ar="الهاتف:" data-en="Phone:">الهاتف:</span>
+                        <span>+201102353779</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="label" data-ar="البريد:" data-en="Email:">البريد:</span>
+                        <span>info@gpi.com</span>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form onsubmit="return false;">
+                        <div class="form-group">
+                            <label for="name" data-ar="الاسم" data-en="Name">الاسم</label>
+                            <input type="text" id="name" name="name" data-ar-placeholder="أدخل اسمك الكامل" data-en-placeholder="Enter your full name" placeholder="أدخل اسمك الكامل" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label>
+                            <input type="email" id="email" name="email" data-ar-placeholder="أدخل بريدك الإلكتروني" data-en-placeholder="Enter your email" placeholder="أدخل بريدك الإلكتروني" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" data-ar="الرسالة" data-en="Message">الرسالة</label>
+                            <textarea id="message" name="message" data-ar-placeholder="أدخل رسالتك هنا" data-en-placeholder="Enter your message here" placeholder="أدخل رسالتك هنا" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn" data-ar="إرسال الرسالة" data-en="Send Message">إرسال الرسالة</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="copyright" data-ar="جميع الحقوق محفوظة لشركة الخليجية لصناعة البلاستيك © 2024" data-en="All rights reserved to El Khaligia Plastic Industry © 2024">
+                    جميع الحقوق محفوظة لشركة الخليجية لصناعة البلاستيك © 2024
+                </div>
+                <div class="social-icons">
+                    <a href="#"><img src="icon-fb.png" alt="Facebook"></a>
+                    <a href="#"><img src="icon-li.png" alt="LinkedIn"></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="orderModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 data-ar="طلب عرض سعر" data-en="Request Quote">طلب عرض سعر</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-product-info" id="modalProductInfo">
+                    <img src="" alt="Product" id="modalProductImage">
+                    <h4 id="modalProductName"></h4>
+                </div>
+                
+                <div class="modal-form-content" id="modalFormContent">
+                    <div class="modal-form-group">
+                        <label for="quantity" data-ar="الكمية (قطعة)" data-en="Quantity (pieces)">الكمية (قطعة)</label>
+                        <input type="number" id="quantity" name="quantity" min="1000" data-ar-placeholder="أقل كمية للطلب هي 1000 قطعة" data-en-placeholder="Minimum order quantity is 1000 pieces" placeholder="أقل كمية للطلب هي 1000 قطعة" required>
+                    </div>
+                    <button type="button" class="modal-submit-btn" data-ar="تأكيد الطلب" data-en="Confirm Order">تأكيد الطلب</button>
+                </div>
+
+                <div class="modal-success" id="modalSuccess">
+                    <div class="success-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                        </svg>
+                    </div>
+                    <h4 data-ar="تم إرسال الطلب بنجاح!" data-en="Order Sent Successfully!">تم إرسال الطلب بنجاح!</h4>
+                    <p data-ar="تم إرسال الطلب بنجاح، وسيتم التواصل معكم قريباً." data-en="Order sent successfully, we will contact you soon.">تم إرسال الطلب بنجاح، وسيتم التواصل معكم قريباً.</p>
+                    <button class="modal-back-btn" data-ar="طلب آخر" data-en="New Order">طلب آخر</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Translations Object
+        const translations = {
+            ar: {
+                lang: 'العربية',
+                direction: 'rtl',
+                heroTitle: 'الخليجية لصناعة البلاستيك',
+                heroSubtitle: 'حلول بلاستيكية مبتكرة بجودة عالمية',
+                ctaButton: 'اكتشف منتجاتنا',
+                aboutTitle: 'عن الخليجية لصناعة البلاستيك',
+                productsTitle: 'منتجاتنا',
+                contactTitle: 'اتصل بنا',
+                minQuantityMsg: 'أقل كمية للطلب هي 1000 قطعة',
+                successMsg: 'تم إرسال الطلب بنجاح، وسيتم التواصل معكم قريباً.',
+                orderNow: 'اطلب الآن',
+                namePlaceholder: 'أدخل اسمك الكامل',
+                emailPlaceholder: 'أدخل بريدك الإلكتروني',
+                messagePlaceholder: 'أدخل رسالتك هنا',
+                sendBtn: 'إرسال الرسالة',
+                confirmBtn: 'تأكيد الطلب',
+                newOrder: 'طلب آخر',
+                requestQuote: 'طلب عرض سعر'
+            },
+            en: {
+                lang: 'English',
+                direction: 'ltr',
+                heroTitle: 'El Khaligia Plastic Industry',
+                heroSubtitle: 'Innovative Plastic Solutions with Global Quality',
+                ctaButton: 'Discover Our Products',
+                aboutTitle: 'About El Khaligia Plastic Industry',
+                productsTitle: 'Our Products',
+                contactTitle: 'Contact Us',
+                minQuantityMsg: 'Minimum order quantity is 1000 pieces',
+                successMsg: 'Order sent successfully, we will contact you soon.',
+                orderNow: 'Order Now',
+                namePlaceholder: 'Enter your full name',
+                emailPlaceholder: 'Enter your email',
+                messagePlaceholder: 'Enter your message here',
+                sendBtn: 'Send Message',
+                confirmBtn: 'Confirm Order',
+                newOrder: 'New Order',
+                requestQuote: 'Request Quote'
+            }
+        };
+
+        let currentLang = 'ar';
+
+        // Language Switch Function
+        function switchLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            applyTranslations();
+        }
+
+        // Apply Translations
+        function applyTranslations() {
+            const t = translations[currentLang];
+            const html = document.documentElement;
+            
+            // Set direction and lang
+            html.setAttribute('dir', t.direction);
+            html.setAttribute('lang', currentLang);
+            
+            // Toggle body class for LTR
+            if (currentLang === 'en') {
+                document.body.classList.add('ltr');
+            } else {
+                document.body.classList.remove('ltr');
+            }
+
+            // Update language switch button
+            document.getElementById('langSwitch').textContent = t.lang;
+
+            // Update all elements with data-ar and data-en attributes
+            document.querySelectorAll('[data-ar][data-en]').forEach(el => {
+                const text = el.getAttribute(`data-${currentLang}`);
+                if (text) {
+                    el.textContent = text;
+                }
+            });
+
+            // Update placeholders
+            document.querySelectorAll('[data-ar-placeholder][data-en-placeholder]').forEach(el => {
+                const placeholder = el.getAttribute(`data-${currentLang}-placeholder`);
+                if (placeholder) {
+                    el.placeholder = placeholder;
+                }
+            });
+
+            // Update title
+            if (currentLang === 'ar') {
+                document.title = 'الخليجية لصناعة البلاستيك - GPI';
+            } else {
+                document.title = 'El Khaligia Plastic Industry - GPI';
+            }
+        }
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const mainNav = document.getElementById('mainNav');
+
+        menuToggle.addEventListener('click', function() {
+            mainNav.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        const navLinks = document.querySelectorAll('nav ul li a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                mainNav.classList.remove('active');
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Modal Functions
+        function openModal(productName, productNameEn, productImage) {
+            const modal = document.getElementById('orderModal');
+            const modalProductName = document.getElementById('modalProductName');
+            const modalProductImage = document.getElementById('modalProductImage');
+            const modalFormContent = document.getElementById('modalFormContent');
+            const modalSuccess = document.getElementById('modalSuccess');
+            const quantityInput = document.getElementById('quantity');
+
+            // Set product name based on language
+            modalProductName.textContent = currentLang === 'ar' ? productName : productNameEn;
+            modalProductImage.src = productImage;
+            quantityInput.value = '';
+            modalFormContent.classList.remove('hidden');
+            modalSuccess.classList.remove('active');
+
+            // Update modal placeholders and labels
+            const t = translations[currentLang];
+            quantityInput.placeholder = t.minQuantityMsg;
+            document.querySelector('.modal-submit-btn').textContent = t.confirmBtn;
+            document.querySelector('.modal-success h4').textContent = currentLang === 'ar' ? 'تم إرسال الطلب بنجاح!' : 'Order Sent Successfully!';
+            document.querySelector('.modal-success p').textContent = t.successMsg;
+            document.querySelector('.modal-back-btn').textContent = t.newOrder;
+            document.querySelector('.modal-header h3').textContent = t.requestQuote;
+
+            // Show modal
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('orderModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function submitOrder() {
+            const quantityInput = document.getElementById('quantity');
+            const quantity = parseInt(quantityInput.value);
+            const t = translations[currentLang];
+
+            if (!quantity || quantity < 1000) {
+                alert(t.minQuantityMsg);
+                quantityInput.focus();
+                return;
+            }
+
+            // Hide form and show success message
+            const modalFormContent = document.getElementById('modalFormContent');
+            const modalSuccess = document.getElementById('modalSuccess');
+
+            modalFormContent.classList.add('hidden');
+            modalSuccess.classList.add('active');
+        }
+
+        // Update submit button onclick
+        document.querySelector('.modal-submit-btn').onclick = submitOrder;
+
+        // Close modal when clicking outside
+        document.getElementById('orderModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Navbar background change on scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 4px 20px rgba(13, 44, 84, 0.15)';
+            } else {
+                header.style.boxShadow = '0 4px 15px rgba(13, 44, 84, 0.12)';
+            }
+        });
+
+        // Contact form handler (non-functional, shows alert)
+        const contactForm = document.querySelector('.contact-form form');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const msg = currentLang === 'ar' 
+                ? 'شكراً لتواصلك معنا! هذه الرسالة نموذجية ولن يتم إرسالها في الوضع الحالي.'
+                : 'Thank you for contacting us! This is a demo message and will not be sent.';
+            alert(msg);
+        });
+
+        // Initialize translations on page load
+        applyTranslations();
+    </script>
+</body>
+</html>
